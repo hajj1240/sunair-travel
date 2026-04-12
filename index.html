@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sun Air Travel & Tours</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+body{background:#FAF7F0;scroll-behavior:smooth;}
+
+/* NAV */
+nav{
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:15px 50px;
+background:linear-gradient(90deg,#C9A34E,#A9822A);
+box-shadow:0 4px 12px rgba(0,0,0,0.2);
+position:sticky;
+top:0;
+z-index:1000;
+}
+.logo{
+display:flex;
+align-items:center;
+gap:10px;
+}
+.logo img{
+height:65px;
+filter: drop-shadow(0 2px 5px rgba(0,0,0,0.3));
+}
+.logo h2{color:white;}
+
+nav a{
+margin:0 12px;
+text-decoration:none;
+color:white;
+font-weight:500;
+transition:0.3s;
+}
+nav a:hover{color:#FFD700;}
+
+/* HERO */
+.hero{
+height:90vh;
+background:linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.6)),
+url('https://images.unsplash.com/photo-1501785888041-af3ef285b470');
+background-size:cover;
+background-position:center;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+color:white;
+animation:fadeIn 2s ease;
+}
+.hero h1{font-size:48px;}
+.hero p{margin:15px 0;}
+.btn{
+padding:12px 25px;
+background:#FFD700;
+border:none;
+border-radius:6px;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+}
+.btn:hover{
+background:#fff;
+color:#A9822A;
+}
+
+/* SECTION */
+.section{padding:70px 50px;text-align:center;}
+.section h2{
+color:#8C6B24;
+margin-bottom:30px;
+}
+
+/* CARDS */
+.cards{
+display:flex;
+gap:25px;
+flex-wrap:wrap;
+justify-content:center;
+}
+.card{
+background:white;
+padding:25px;
+width:300px;
+border-radius:12px;
+border:2px solid #C9A34E;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.4s;
+}
+.card:hover{
+transform:translateY(-12px) scale(1.03);
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* FORM */
+.form{
+max-width:550px;
+margin:auto;
+background:white;
+padding:35px;
+border-radius:12px;
+border:2px solid #C9A34E;
+}
+.form input,.form select,.form textarea{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #C9A34E;
+border-radius:8px;
+}
+
+/* CONTACT */
+.contact{
+background:#A9822A;
+color:white;
+}
+
+/* FOOTER */
+footer{
+background:#8C6B24;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+/* WHATSAPP */
+.whatsapp{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+padding:15px 18px;
+border-radius:50%;
+font-size:22px;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+nav{flex-direction:column;}
+.hero h1{font-size:30px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+<div class="logo">
+<img src="sunair-logo.png.jpeg" alt="logo">
+<h2>Sun Air Travel And Tours</h2>
+</div>
+
+<div>
+<a href="#">Home</a>
+<a href="#about">About</a>
+<a href="#packages">Packages</a>
+<a href="#booking">Booking</a>
+<a href="#contact">Contact</a>
+</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+<div>
+<h1>আপনার বিশ্বস্ত হজ সঙ্গী</h1>
+<p>হজ ও ওমরাহ যাত্রায় নির্ভরযোগ্য সেবা</p>
+<button class="btn" onclick="document.getElementById('booking').scrollIntoView()">Book Now</button>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+<h2>আমাদের পরিচিতি</h2>
+<p>Sun Air Travel & Tours একটি বিশ্বস্ত ও সরকার অনুমোদিত হজ এজেন্সি।</p>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" class="section">
+<h2>হজ প্যাকেজসমূহ</h2>
+<div class="cards">
+<div class="card">
+<h3>প্রিমিয়াম</h3>
+<p>৫★ হোটেল, বিজনেস ক্লাস, ব্যক্তিগত গাইড</p>
+</div>
+
+<div class="card">
+<h3>স্ট্যান্ডার্ড</h3>
+<p>৪★ হোটেল, ইকোনমি ফ্লাইট</p>
+</div>
+
+<div class="card">
+<h3>ইকোনমি</h3>
+<p>সাশ্রয়ী প্যাকেজ</p>
+</div>
+</div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking" class="section">
+<h2>অনলাইন বুকিং</h2>
+
+<div class="form">
+<form onsubmit="sendWhatsApp(); return false;">
+<input type="text" id="name" placeholder="আপনার নাম" required>
+<input type="tel" id="phone" placeholder="মোবাইল নাম্বার" required>
+
+<select id="package">
+<option>প্যাকেজ নির্বাচন করুন</option>
+<option>প্রিমিয়াম</option>
+<option>স্ট্যান্ডার্ড</option>
+<option>ইকোনমি</option>
+</select>
+
+<textarea id="message" placeholder="অতিরিক্ত তথ্য"></textarea>
+
+<button class="btn">বুকিং করুন</button>
+</form>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section contact">
+<h2>যোগাযোগ করুন</h2>
+<p>📞 +8801613008482, +8801618987743</p>
+<p>📧 sunair1240@gmail.com</p>
+<p>📍 A-73, KADAMTOLI UTTAR,NEAR GASELINE MASJID ADAMJINAGAR-1431, SIDDHIRGANJ, NARAYANGANJ, Bangladesh</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p>© ২০২৬ Sun Air Travel & Tours</p>
+</footer>
+
+<!-- WHATSAPP -->
+<a class="whatsapp" href="#" onclick="openWhatsApp()">💬</a>
+
+<script>
+function sendWhatsApp(){
+
+let name=document.getElementById("name").value;
+let phone=document.getElementById("phone").value;
+let pack=document.getElementById("package").value;
+let msg=document.getElementById("message").value;
+
+/* SAVE DATA */
+let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+bookings.push({name, phone, pack, msg});
+
+localStorage.setItem("bookings", JSON.stringify(bookings));
+
+/* WHATSAPP */
+let text=`Booking Request:%0AName: ${name}%0APhone: ${phone}%0APackage: ${pack}%0AMessage: ${msg}`;
+
+window.open(`https://wa.me/8801613008482?text=${text}`);
+
+alert("Booking Saved Successfully!");
+}
+</script>
+
+</body>
+</html>

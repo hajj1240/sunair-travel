@@ -1,0 +1,105 @@
+<script>
+if(localStorage.getItem("admin")!=="true"){
+window.location="admin-login.html";
+}
+</script>
+<input type="text" id="search" placeholder="Search..." onkeyup="searchData()">
+<button onclick="exportCSV()">Export CSV</button>
+
+<script>
+let allData = [];
+
+async function loadData(){
+let res = await fetch("http://localhost:5000/bookings");
+allData = await res.json();
+render(allData);
+}
+
+function render(data){
+let table = document.getElementById("data");
+table.innerHTML = "";
+
+data.forEach(b=>{
+table.innerHTML += `
+<tr>
+<td>${b.name}</td>
+<td>${b.phone}</td>
+<td>${b.pack}</td>
+<td>${b.msg}</td>
+</tr>`;
+});
+}
+
+function searchData(){
+let val = document.getElementById("search").value.toLowerCase();
+
+let filtered = allData.filter(b =>
+b.name.toLowerCase().includes(val) ||
+b.phone.includes(val)
+);
+
+render(filtered);
+}
+
+function exportCSV(){
+let csv = "Name,Phone,Package,Message\n";
+
+allData.forEach(b=>{
+csv += `${b.name},${b.phone},${b.pack},${b.msg}\n`;
+});
+
+let blob = new Blob([csv], { type: 'text/csv' });
+let a = document.createElement("a");
+a.href = URL.createObjectURL(blob);
+a.download = "bookings.csv";
+a.click();
+}
+
+loadData();
+</script>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Panel</title>
+<style>
+body{font-family:sans-serif;background:#f5f5f5;padding:20px;}
+table{width:100%;border-collapse:collapse;background:white;}
+th,td{padding:10px;border:1px solid #ddd;text-align:left;}
+th{background:#C9A34E;color:white;}
+</style>
+</head>
+
+<body>
+
+<h2>Booking Dashboard</h2>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Phone</th>
+<th>Package</th>
+<th>Message</th>
+</tr>
+
+<tbody id="data"></tbody>
+</table>
+
+<script>
+let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+let table = document.getElementById("data");
+
+bookings.forEach(b=>{
+table.innerHTML += `
+<tr>
+<td>${b.name}</td>
+<td>${b.phone}</td>
+<td>${b.pack}</td>
+<td>${b.msg}</td>
+</tr>
+`;
+});
+</script>
+
+</body>
+</html>
